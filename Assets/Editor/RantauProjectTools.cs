@@ -14,7 +14,6 @@ namespace Rantau.EditorTools
     public static class RantauProjectTools
     {
         const string Settings = "Assets/Settings", ScenePath = "Assets/Scenes/Main.unity";
-        const string MaterialPath = "Assets/Resources/GreyboxLit.mat";
 
         /// <summary>Aman dijalankan ulang: aset yang sudah ada tidak ditimpa.</summary>
         [MenuItem("Rantau/1. Setup Project")]
@@ -23,7 +22,8 @@ namespace Rantau.EditorTools
             foreach (var dir in new[] { Settings, "Assets/Scenes", "Assets/Resources" }) Directory.CreateDirectory(dir);
             AssetDatabase.Refresh();
             SetupPipeline();
-            SetupMaterial();
+            SetupMaterial("GreyboxLit", "Universal Render Pipeline/Simple Lit");
+            SetupMaterial("GreyboxNeon", "Universal Render Pipeline/Unlit");
             SetupPlayer();
             SetupScene();
             AssetDatabase.SaveAssets();
@@ -39,7 +39,7 @@ namespace Rantau.EditorTools
                 var renderer = ScriptableObject.CreateInstance<UniversalRendererData>();
                 AssetDatabase.CreateAsset(renderer, Settings + "/MobileRenderer.asset");
                 urp = UniversalRenderPipelineAsset.Create(renderer);
-                urp.supportsHDR = false;
+                urp.supportsHDR = true; // bloom neon
                 urp.msaaSampleCount = 2;
                 urp.renderScale = 0.9f;
                 urp.shadowDistance = 35;
@@ -49,12 +49,13 @@ namespace Rantau.EditorTools
             QualitySettings.renderPipeline = urp;
         }
 
-        static void SetupMaterial()
+        static void SetupMaterial(string name, string shaderName)
         {
-            if (AssetDatabase.LoadAssetAtPath<Material>(MaterialPath) != null) return;
-            var shader = Shader.Find("Universal Render Pipeline/Simple Lit");
+            var path = "Assets/Resources/" + name + ".mat";
+            if (AssetDatabase.LoadAssetAtPath<Material>(path) != null) return;
+            var shader = Shader.Find(shaderName);
             if (shader == null) throw new InvalidOperationException("Shader URP belum terimpor. Tunggu impor paket selesai, lalu ulangi.");
-            AssetDatabase.CreateAsset(new Material(shader) { enableInstancing = true }, MaterialPath);
+            AssetDatabase.CreateAsset(new Material(shader) { enableInstancing = true }, path);
         }
 
         static void SetupPlayer()
@@ -80,13 +81,14 @@ namespace Rantau.EditorTools
 
         static void SetupScene()
         {
-            if (!File.Exists(ScenePath))
-            {
-                if (!Application.isBatchMode && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
-                var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
-                new GameObject("Game").AddComponent<GameManager>();
-                EditorSceneManager.SaveScene(scene, ScenePath);
-            }
+            if (!Application.isBatchMode && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+            var exists = File.Exists(ScenePath);
+            var scene = exists ? EditorSceneManager.OpenScene(ScenePath) : EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            if (!exists) new GameObject("Game").AddComponent<GameManager>();
+            // Kabut dinyalakan saat bermain, tetapi build membuang shader-nya bila scene tidak memakainya.
+            RenderSettings.fog = true;
+            RenderSettings.fogMode = FogMode.Linear;
+            EditorSceneManager.SaveScene(scene, ScenePath);
             EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };
         }
 

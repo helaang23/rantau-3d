@@ -1,6 +1,8 @@
 {
   "name": "Raka",
   "schoolId": "sman_rancawangi",
+  "homeCity": "bandung",
+  "startVehicle": "bebek_110",
   "startMoney": 150000,
   "startDate": "2026-07-13",
   "examYear": "2027",
@@ -15,5 +17,12 @@
     "dimas": 20,
     "ibu": 30,
     "naya": 25
+  },
+  "startStats": {
+    "Akademik": 55,
+    "Karisma": 40,
+    "Stamina": 50,
+    "Moral": 60,
+    "Aktivisme": 20
   }
 }

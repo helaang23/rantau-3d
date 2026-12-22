@@ -151,6 +151,9 @@
       "effects": {
         "affinity": {
           "bu_ratna": 5
+        },
+        "stats": {
+          "Akademik": 5
         }
       }
     },

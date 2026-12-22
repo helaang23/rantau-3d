@@ -1,0 +1,32 @@
+[
+  {
+    "id": "bebek_110",
+    "name": "Motor bebek 110",
+    "type": "bebek",
+    "color": "#C0392B",
+    "maxSpeed": 13,
+    "acceleration": 5,
+    "braking": 12,
+    "turnRate": 150
+  },
+  {
+    "id": "matic_125",
+    "name": "Motor matic 125",
+    "type": "matic",
+    "color": "#2E86C1",
+    "maxSpeed": 14,
+    "acceleration": 6.5,
+    "braking": 13,
+    "turnRate": 170
+  },
+  {
+    "id": "matic_155",
+    "name": "Motor matic 155",
+    "type": "matic",
+    "color": "#2C3E50",
+    "maxSpeed": 17,
+    "acceleration": 7,
+    "braking": 14,
+    "turnRate": 140
+  }
+]

@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 namespace Rantau.UI
 {
-    /// <summary>Satu panel untuk dialog, ujian, dan portal: judul, isi, lalu daftar pilihan yang bisa digulir.</summary>
+    /// <summary>Panel cerita untuk dialog, ujian, dan portal: judul, isi, lalu daftar pilihan yang bisa digulir.</summary>
     public sealed class ContentPanel : MonoBehaviour
     {
         Text title, body;
@@ -23,25 +23,7 @@ namespace Rantau.UI
             titleRect.offsetMin = new Vector2(40, -90);
             titleRect.offsetMax = new Vector2(-40, -10);
 
-            var view = UiFactory.Image("View", back.transform, Vector2.zero, Vector2.one, new Color(0, 0, 0, 0));
-            view.rectTransform.offsetMin = new Vector2(40, 24);
-            view.rectTransform.offsetMax = new Vector2(-40, -100);
-            view.gameObject.AddComponent<RectMask2D>();
-
-            panel.content = UiFactory.Rect("Content", view.transform, new Vector2(0, 1), Vector2.one);
-            panel.content.pivot = new Vector2(.5f, 1);
-            var layout = panel.content.gameObject.AddComponent<VerticalLayoutGroup>();
-            layout.spacing = 14;
-            layout.childControlWidth = layout.childControlHeight = true;
-            layout.childForceExpandHeight = false;
-            panel.content.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
-
-            panel.scroll = view.gameObject.AddComponent<ScrollRect>();
-            panel.scroll.viewport = view.rectTransform;
-            panel.scroll.content = panel.content;
-            panel.scroll.horizontal = false;
-            panel.scroll.scrollSensitivity = 30;
-
+            panel.content = UiFactory.ScrollList(back.transform, new Vector2(40, 24), new Vector2(-40, -100), out panel.scroll);
             panel.body = UiFactory.Label("Body", panel.content, 34, TextAnchor.UpperLeft);
             panel.body.lineSpacing = 1.15f;
             return panel;
@@ -52,7 +34,7 @@ namespace Rantau.UI
             gameObject.SetActive(true);
             title.text = screen.Title;
             body.text = screen.Body;
-            Clear();
+            UiFactory.Clear(content, 1);
             foreach (var option in screen.Options) UiFactory.Button(content, option.Label, option.Pick);
             LayoutRebuilder.ForceRebuildLayoutImmediate(content);
             scroll.StopMovement();
@@ -60,17 +42,5 @@ namespace Rantau.UI
         }
 
         public void Hide() => gameObject.SetActive(false);
-
-        void Clear()
-        {
-            for (var i = content.childCount - 1; i >= 1; i--)
-            {
-                // Destroy baru berlaku di akhir frame; lepaskan dulu supaya tidak ikut dihitung layout.
-                var old = content.GetChild(i);
-                old.gameObject.SetActive(false);
-                old.SetParent(null, false);
-                Destroy(old.gameObject);
-            }
-        }
     }
 }

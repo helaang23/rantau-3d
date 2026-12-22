@@ -1,0 +1,76 @@
+{
+  "all": {
+    "Pagi": {
+      "pitch": 25,
+      "yaw": -60,
+      "intensity": 1.0,
+      "sun": "#FFDBB3",
+      "sky": "#B8D6F2",
+      "ambient": "#858C99",
+      "neon": 0,
+      "bloom": 0.2,
+      "saturation": 5
+    },
+    "Siang": {
+      "pitch": 65,
+      "yaw": 10,
+      "intensity": 1.3,
+      "sun": "#FFFAEB",
+      "sky": "#80BFF2",
+      "ambient": "#999EA6",
+      "neon": 0,
+      "bloom": 0.15,
+      "saturation": 8
+    },
+    "Sore": {
+      "pitch": 14,
+      "yaw": 70,
+      "intensity": 1.05,
+      "sun": "#FFA866",
+      "sky": "#F2B48A",
+      "ambient": "#857070",
+      "neon": 0.35,
+      "bloom": 0.5,
+      "saturation": 10
+    },
+    "Malam": {
+      "pitch": 40,
+      "yaw": 120,
+      "intensity": 0.25,
+      "sun": "#99B3FF",
+      "sky": "#0F142E",
+      "ambient": "#384061",
+      "neon": 1,
+      "bloom": 0.9,
+      "saturation": 5
+    }
+  },
+  "cities": {
+    "bandung": {
+      "Sore": {
+        "pitch": 11,
+        "yaw": 68,
+        "intensity": 1.2,
+        "sun": "#FF9447",
+        "sky": "#F7A66B",
+        "ambient": "#8C6A5C",
+        "neon": 0.45,
+        "bloom": 0.7,
+        "saturation": 16
+      }
+    },
+    "jakarta": {
+      "Malam": {
+        "pitch": 40,
+        "yaw": 120,
+        "intensity": 0.18,
+        "sun": "#8C9BFF",
+        "sky": "#120B26",
+        "ambient": "#3D3358",
+        "neon": 1.4,
+        "bloom": 1.5,
+        "saturation": 18
+      }
+    }
+  }
+}

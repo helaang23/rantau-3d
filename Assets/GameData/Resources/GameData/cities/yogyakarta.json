@@ -1,0 +1,642 @@
+{
+  "id": "yogyakarta",
+  "name": "Yogyakarta",
+  "province": "DI Yogyakarta",
+  "playerSpawn": [
+    0,
+    1.1,
+    -4
+  ],
+  "travelCost": 130000,
+  "lamps": [
+    {
+      "position": [
+        -66,
+        0,
+        -1.2
+      ],
+      "color": "#FFD9A0"
+    },
+    {
+      "position": [
+        -66,
+        0,
+        9.2
+      ],
+      "color": "#FFD9A0"
+    },
+    {
+      "position": [
+        -44,
+        0,
+        -1.2
+      ],
+      "color": "#FFD9A0"
+    },
+    {
+      "position": [
+        -44,
+        0,
+        9.2
+      ],
+      "color": "#FFD9A0"
+    },
+    {
+      "position": [
+        -22,
+        0,
+        -1.2
+      ],
+      "color": "#FFD9A0"
+    },
+    {
+      "position": [
+        -22,
+        0,
+        9.2
+      ],
+      "color": "#FFD9A0"
+    },
+    {
+      "position": [
+        0,
+        0,
+        -1.2
+      ],
+      "color": "#FFD9A0"
+    },
+    {
+      "position": [
+        0,
+        0,
+        9.2
+      ],
+      "color": "#FFD9A0"
+    },
+    {
+      "position": [
+        22,
+        0,
+        -1.2
+      ],
+      "color": "#FFD9A0"
+    },
+    {
+      "position": [
+        22,
+        0,
+        9.2
+      ],
+      "color": "#FFD9A0"
+    },
+    {
+      "position": [
+        44,
+        0,
+        -1.2
+      ],
+      "color": "#FFD9A0"
+    },
+    {
+      "position": [
+        44,
+        0,
+        9.2
+      ],
+      "color": "#FFD9A0"
+    },
+    {
+      "position": [
+        66,
+        0,
+        -1.2
+      ],
+      "color": "#FFD9A0"
+    },
+    {
+      "position": [
+        66,
+        0,
+        9.2
+      ],
+      "color": "#FFD9A0"
+    },
+    {
+      "position": [
+        -28.8,
+        0,
+        24
+      ],
+      "color": "#FFD9A0"
+    },
+    {
+      "position": [
+        -28.8,
+        0,
+        40
+      ],
+      "color": "#FFD9A0"
+    },
+    {
+      "position": [
+        -28.8,
+        0,
+        60
+      ],
+      "color": "#FFD9A0"
+    },
+    {
+      "position": [
+        28.8,
+        0,
+        24
+      ],
+      "color": "#FFD9A0"
+    },
+    {
+      "position": [
+        28.8,
+        0,
+        40
+      ],
+      "color": "#FFD9A0"
+    },
+    {
+      "position": [
+        28.8,
+        0,
+        60
+      ],
+      "color": "#FFD9A0"
+    }
+  ],
+  "objects": [
+    {
+      "id": "tanah",
+      "label": "",
+      "kind": "ground",
+      "color": "#8FA772",
+      "position": [
+        0,
+        -0.5,
+        10
+      ],
+      "size": [
+        160,
+        1,
+        160
+      ],
+      "interactions": []
+    },
+    {
+      "id": "jalan_utama",
+      "label": "",
+      "kind": "road",
+      "color": "#50545C",
+      "position": [
+        0,
+        -0.48,
+        4
+      ],
+      "size": [
+        160,
+        1,
+        8
+      ],
+      "interactions": []
+    },
+    {
+      "id": "jalan_barat",
+      "label": "",
+      "kind": "road",
+      "color": "#50545C",
+      "position": [
+        -34,
+        -0.48,
+        10
+      ],
+      "size": [
+        8,
+        1,
+        160
+      ],
+      "interactions": []
+    },
+    {
+      "id": "jalan_timur",
+      "label": "",
+      "kind": "road",
+      "color": "#50545C",
+      "position": [
+        34,
+        -0.48,
+        10
+      ],
+      "size": [
+        8,
+        1,
+        160
+      ],
+      "interactions": []
+    },
+    {
+      "id": "jalan_utara",
+      "label": "",
+      "kind": "road",
+      "color": "#50545C",
+      "position": [
+        0,
+        -0.48,
+        50
+      ],
+      "size": [
+        160,
+        1,
+        8
+      ],
+      "interactions": []
+    },
+    {
+      "id": "stasiun",
+      "label": "Stasiun Kota",
+      "kind": "building",
+      "color": "#E4DCC8",
+      "position": [
+        0,
+        3,
+        22
+      ],
+      "size": [
+        24,
+        6,
+        9
+      ],
+      "interactions": []
+    },
+    {
+      "id": "losmen",
+      "label": "Losmen Bu Darmi",
+      "kind": "building",
+      "color": "#8A93A6",
+      "position": [
+        16,
+        2.5,
+        -9
+      ],
+      "size": [
+        8,
+        5,
+        7
+      ],
+      "interactions": [
+        {
+          "id": "istirahat",
+          "label": "Istirahat sampai waktu berikutnya",
+          "type": "nextSlot",
+          "when": {},
+          "advancesTime": false
+        }
+      ]
+    },
+    {
+      "id": "angkringan",
+      "label": "Angkringan Pojok",
+      "kind": "building",
+      "color": "#8B5E3C",
+      "position": [
+        -18,
+        1.5,
+        14
+      ],
+      "size": [
+        6,
+        3,
+        4
+      ],
+      "interactions": []
+    },
+    {
+      "id": "neon_angkringan",
+      "label": "",
+      "kind": "neon",
+      "color": "#FFB347",
+      "position": [
+        -18,
+        2.6,
+        11.9
+      ],
+      "size": [
+        3,
+        0.5,
+        0.2
+      ],
+      "interactions": []
+    },
+    {
+      "id": "gedung_1",
+      "label": "",
+      "kind": "building",
+      "color": "#C2A67E",
+      "position": [
+        -54,
+        4.5,
+        -14
+      ],
+      "size": [
+        16,
+        9,
+        12
+      ],
+      "interactions": []
+    },
+    {
+      "id": "gedung_2",
+      "label": "",
+      "kind": "building",
+      "color": "#B7B09C",
+      "position": [
+        54,
+        3.5,
+        -14
+      ],
+      "size": [
+        16,
+        7,
+        12
+      ],
+      "interactions": []
+    },
+    {
+      "id": "gedung_3",
+      "label": "",
+      "kind": "building",
+      "color": "#D9CBB0",
+      "position": [
+        -56,
+        6.0,
+        24
+      ],
+      "size": [
+        14,
+        12,
+        16
+      ],
+      "interactions": []
+    },
+    {
+      "id": "gedung_4",
+      "label": "",
+      "kind": "building",
+      "color": "#C2A67E",
+      "position": [
+        56,
+        5.0,
+        24
+      ],
+      "size": [
+        14,
+        10,
+        16
+      ],
+      "interactions": []
+    },
+    {
+      "id": "gedung_5",
+      "label": "",
+      "kind": "building",
+      "color": "#B7B09C",
+      "position": [
+        -52,
+        4.0,
+        66
+      ],
+      "size": [
+        18,
+        8,
+        14
+      ],
+      "interactions": []
+    },
+    {
+      "id": "gedung_6",
+      "label": "",
+      "kind": "building",
+      "color": "#D9CBB0",
+      "position": [
+        52,
+        7.0,
+        66
+      ],
+      "size": [
+        18,
+        14,
+        14
+      ],
+      "interactions": []
+    },
+    {
+      "id": "gedung_7",
+      "label": "",
+      "kind": "building",
+      "color": "#C2A67E",
+      "position": [
+        0,
+        5.0,
+        68
+      ],
+      "size": [
+        22,
+        10,
+        12
+      ],
+      "interactions": []
+    },
+    {
+      "id": "gedung_8",
+      "label": "",
+      "kind": "building",
+      "color": "#B7B09C",
+      "position": [
+        -16,
+        3.0,
+        38
+      ],
+      "size": [
+        12,
+        6,
+        8
+      ],
+      "interactions": []
+    },
+    {
+      "id": "gedung_9",
+      "label": "",
+      "kind": "building",
+      "color": "#D9CBB0",
+      "position": [
+        16,
+        4.0,
+        38
+      ],
+      "size": [
+        12,
+        8,
+        8
+      ],
+      "interactions": []
+    },
+    {
+      "id": "gedung_10",
+      "label": "",
+      "kind": "building",
+      "color": "#C2A67E",
+      "position": [
+        -14,
+        3.5,
+        -40
+      ],
+      "size": [
+        14,
+        7,
+        12
+      ],
+      "interactions": []
+    },
+    {
+      "id": "gedung_11",
+      "label": "",
+      "kind": "building",
+      "color": "#B7B09C",
+      "position": [
+        16,
+        4.5,
+        -42
+      ],
+      "size": [
+        16,
+        9,
+        12
+      ],
+      "interactions": []
+    },
+    {
+      "id": "pohon_1",
+      "label": "",
+      "kind": "tree",
+      "color": "#4E8B4A",
+      "position": [
+        -10,
+        2,
+        -9
+      ],
+      "size": [
+        2.2,
+        4,
+        2.2
+      ],
+      "interactions": []
+    },
+    {
+      "id": "pohon_2",
+      "label": "",
+      "kind": "tree",
+      "color": "#4E8B4A",
+      "position": [
+        -4,
+        2,
+        -12
+      ],
+      "size": [
+        2.2,
+        4,
+        2.2
+      ],
+      "interactions": []
+    },
+    {
+      "id": "pohon_3",
+      "label": "",
+      "kind": "tree",
+      "color": "#4E8B4A",
+      "position": [
+        6,
+        2,
+        -11
+      ],
+      "size": [
+        2.2,
+        4,
+        2.2
+      ],
+      "interactions": []
+    },
+    {
+      "id": "pohon_4",
+      "label": "",
+      "kind": "tree",
+      "color": "#4E8B4A",
+      "position": [
+        -24,
+        2,
+        -6
+      ],
+      "size": [
+        2.2,
+        4,
+        2.2
+      ],
+      "interactions": []
+    },
+    {
+      "id": "pohon_5",
+      "label": "",
+      "kind": "tree",
+      "color": "#4E8B4A",
+      "position": [
+        24,
+        2,
+        16
+      ],
+      "size": [
+        2.2,
+        4,
+        2.2
+      ],
+      "interactions": []
+    },
+    {
+      "id": "pohon_6",
+      "label": "",
+      "kind": "tree",
+      "color": "#4E8B4A",
+      "position": [
+        10,
+        2,
+        32
+      ],
+      "size": [
+        2.2,
+        4,
+        2.2
+      ],
+      "interactions": []
+    },
+    {
+      "id": "pohon_7",
+      "label": "",
+      "kind": "tree",
+      "color": "#4E8B4A",
+      "position": [
+        -10,
+        2,
+        32
+      ],
+      "size": [
+        2.2,
+        4,
+        2.2
+      ],
+      "interactions": []
+    }
+  ]
+}

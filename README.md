@@ -8,7 +8,20 @@ Potongan pertama yang bisa dimainkan: kelas 12 Raka di Bandung, dari semester ga
 3. Tutup dan buka lagi proyek sekali agar Input System aktif, lalu buka `Assets/Scenes/Main` dan tekan Play.
 4. **Rantau > 3. Build APK** menghasilkan `Builds/Rantau3D.apk`.
 
-Kontrol: paruh kiri layar joystick, paruh kanan memutar kamera, tombol kanan bawah interaksi. Di Editor: WASD dan mouse.
+Setelah menarik pembaruan, jalankan lagi **Setup Project**. Aset yang sudah ada tidak ditimpa.
+
+## Kontrol
+| Aksi | Layar sentuh | Editor |
+|---|---|---|
+| Jalan / lari | Joystick kiri bawah, dorong sedikit / penuh | WASD |
+| Sprint | Tarik joystick jauh melewati cincin | Shift |
+| Lompat, atau dash saat sprint | Tombol kanan bawah | Spasi |
+| Putar kamera | Geser sisi kanan | Geser mouse di sisi kanan |
+| Interaksi | Tombol yang muncul di dekat objek | E |
+| Naik / turun motor | Tombol Naik motor | V |
+| Buka HP / kembali | Tombol HP / Back Android | Tab / Esc |
+
+Waktu maju lewat aktivitas (ujian, obrolan langsung, istirahat, pergi ke kota lain), bukan jam nyata.
 
 ## Uji logika tanpa Unity
     dotnet test Tools/LogicTests
@@ -16,12 +29,12 @@ Kontrol: paruh kiri layar joystick, paruh kanan memutar kamera, tombol kanan baw
 ## Status modul
 | Modul | Ada | Belum |
 |---|---|---|
-| Core | GameManager, kalender dan slot waktu, save | |
-| Player | Kontrol, kamera orbit, interaksi | AnimationBridge, CostumeAlmetManager |
-| World | Kota greybox dari JSON, siklus cahaya | Aset 3D, additive scene, lalu lintas, LOD, cuaca |
-| Relationship | Afinitas, dialog bercabang | AnimatedScenePlayer, SecretRevealTracker |
+| Core | GameManager, TimeSystem (4 fase, semester, tahun ajaran), save v2 | |
+| Player | Jalan, lari, sprint, lompat, dash, motor bebek/matic, kamera orbit | AnimationBridge, CostumeAlmetManager |
+| World | 3 kota greybox dari JSON, siang-malam per kota, lampu neon | Aset 3D, additive scene, lalu lintas, LOD, cuaca |
+| Relationship | Afinitas, dialog bercabang, chat | AnimatedScenePlayer, SecretRevealTracker |
 | Education | Ujian, IRT, rapor, SNBP/SNBT | Pemilihan mapel, kehidupan kampus |
-| UI | HUD safe area, panel dialog/ujian/portal | SmartphoneUI |
+| UI | HUD safe area, panel cerita, HP (Peta, Status, Chat, Kalender, Dompet) | Portal SNPMB di HP |
 | Organizations, CareerAndLife | | Semuanya |
 
 ## Yang perlu dicek sebelum rilis

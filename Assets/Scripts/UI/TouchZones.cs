@@ -4,13 +4,13 @@ using UnityEngine.EventSystems;
 
 namespace Rantau.UI
 {
-    /// <summary>Joystick mengambang: muncul di titik sentuh pada paruh kiri layar.</summary>
+    /// <summary>Joystick mengambang di kiri bawah. Tarik jauh melewati tepi cincin untuk sprint.</summary>
     public sealed class VirtualJoystick : MonoBehaviour, IPointerDownHandler, IDragHandler, IPointerUpHandler
     {
-        const float Radius = 110;
+        const float Radius = 110, SprintAt = 1.6f;
 
         public RectTransform Ring, Knob;
-        public Action<Vector2> Moved;
+        public Action<Vector2, bool> Moved;
         int? finger;
         Vector2 home;
 
@@ -30,9 +30,10 @@ namespace Rantau.UI
 
         void Drag(PointerEventData e)
         {
-            var offset = Vector2.ClampMagnitude(ToLocal(e) - (Vector2)Ring.localPosition, Radius);
+            var pull = ToLocal(e) - (Vector2)Ring.localPosition;
+            var offset = Vector2.ClampMagnitude(pull, Radius);
             Knob.anchoredPosition = offset;
-            Moved?.Invoke(offset / Radius);
+            Moved?.Invoke(offset / Radius, pull.magnitude > Radius * SprintAt);
         }
 
         void Release()
@@ -41,7 +42,7 @@ namespace Rantau.UI
             finger = null;
             Ring.anchoredPosition = home;
             Knob.anchoredPosition = Vector2.zero;
-            Moved?.Invoke(Vector2.zero);
+            Moved?.Invoke(Vector2.zero, false);
         }
 
         Vector2 ToLocal(PointerEventData e)

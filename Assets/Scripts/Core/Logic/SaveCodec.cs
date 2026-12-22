@@ -55,8 +55,13 @@ namespace Rantau.Core
                 aes.Key = EncKey;
                 aes.IV = iv;
                 using (var dec = aes.CreateDecryptor())
-                    return JsonConvert.DeserializeObject<GameState>(
+                {
+                    var state = JsonConvert.DeserializeObject<GameState>(
                         Encoding.UTF8.GetString(dec.TransformFinalBlock(cipher, 0, cipher.Length)));
+                    if (state.version > GameState.CurrentVersion)
+                        throw new InvalidDataException("Save berasal dari versi game yang lebih baru.");
+                    return state;
+                }
             }
         }
 

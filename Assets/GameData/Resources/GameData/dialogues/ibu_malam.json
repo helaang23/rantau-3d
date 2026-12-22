@@ -14,6 +14,9 @@
           "effects": {
             "affinity": {
               "ibu": 4
+            },
+            "stats": {
+              "Moral": 3
             }
           }
         },

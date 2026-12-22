@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Rantau.Education;
 using Rantau.Relationship;
+using Rantau.UI;
 
 namespace Rantau.Core
 {
@@ -10,6 +11,7 @@ namespace Rantau.Core
     {
         public string Label;
         public Action Pick;
+        public string Color;
     }
 
     /// <summary>Isi panel yang sedang tampil. UI cukup menggambar ini; seluruh alur ada di GameSession.</summary>
@@ -18,6 +20,12 @@ namespace Rantau.Core
         public string Title;
         public string Body;
         public string Expression;
+        /// <summary>Tampilkan di bingkai HP, bukan panel cerita.</summary>
+        public bool OnPhone;
+        /// <summary>Layar utama HP: pilihan digambar sebagai ikon.</summary>
+        public bool AppGrid;
+        /// <summary>Terisi hanya di aplikasi Peta Kota.</summary>
+        public CityData Map;
         public List<ScreenOption> Options = new List<ScreenOption>();
     }
 
@@ -28,27 +36,41 @@ namespace Rantau.Core
     {
         public GameCatalog Catalog { get; }
         public GameState State { get; }
-        public GameCalendar Calendar { get; }
+        public TimeSystem Calendar { get; }
         /// <summary>null = pemain bebas bergerak.</summary>
         public ScreenContent Screen { get; private set; }
 
+        public CityData City => Catalog.Cities[State.cityId];
+        public SmartphoneLogic Phone { get; }
+
         public event Action Changed;
+        public event Action CityChanged;
         /// <summary>Dipanggil di titik aman untuk autosave.</summary>
         public event Action Checkpoint;
 
         public GameSession(GameCatalog catalog, GameState loaded = null)
         {
             Catalog = catalog;
-            State = loaded ?? NewState(catalog.Profile);
-            Calendar = new GameCalendar(catalog.Profile.startDate, catalog.Events, State);
+            State = Prepare(loaded ?? new GameState { money = catalog.Profile.startMoney }, catalog);
+            Calendar = new TimeSystem(catalog.Profile.startDate, catalog.Events, State);
+            Phone = new SmartphoneLogic(this);
+            Phone.ReceiveChats();
         }
 
-        static GameState NewState(PlayerProfile p) => new GameState
+        /// <summary>
+        /// Melengkapi state baru, juga save versi lama atau yang merujuk data yang sudah dihapus.
+        /// </summary>
+        static GameState Prepare(GameState s, GameCatalog c)
         {
-            playerName = p.name,
-            money = p.startMoney,
-            affinity = new Dictionary<string, int>(p.startAffinity)
-        };
+            var p = c.Profile;
+            if (s.profile == null) s.profile = new McProfile { name = p.name, schoolId = p.schoolId, homeCity = p.homeCity };
+            if (s.cityId == null || !c.Cities.ContainsKey(s.cityId)) s.cityId = s.profile.homeCity;
+            if (s.vehicleId == null || !c.Vehicles.ContainsKey(s.vehicleId)) s.vehicleId = p.startVehicle;
+            foreach (var kv in p.startStats) if (!s.stats.ContainsKey(kv.Key)) s.stats[kv.Key] = kv.Value;
+            foreach (var kv in p.startAffinity) if (!s.affinity.ContainsKey(kv.Key)) s.affinity[kv.Key] = kv.Value;
+            s.version = GameState.CurrentVersion;
+            return s;
+        }
 
         public double RaporAverage => CurriculumExamEngine.RaporAverage(Catalog.Profile, State, Catalog.Exams.Values, Calendar.HasEnded);
         public int Rank => SnpmbRulesValidator.Rank(Catalog.PlayerSchool, RaporAverage);
@@ -71,7 +93,31 @@ namespace Rantau.Core
             foreach (var f in e.setFlags) State.flags.Add(f);
             foreach (var f in e.clearFlags) State.flags.Remove(f);
             foreach (var kv in e.affinity) AffinitySystem.Change(State, kv.Key, kv.Value);
-            State.money += e.money;
+            foreach (var kv in e.stats) State.stats[kv.Key] = Math.Max(0, Math.Min(100, State.stats[kv.Key] + kv.Value));
+            if (e.money != 0) AddMoney(e.money, e.moneyLabel);
+        }
+
+        void AddMoney(long amount, string label)
+        {
+            State.money += amount;
+            State.ledger.Add(new Transaction { day = State.day, label = label, amount = amount });
+            if (State.ledger.Count > 50) State.ledger.RemoveAt(0);
+        }
+
+        public long TravelCost(CityData to) => to.id == State.profile.homeCity ? 0 : to.travelCost;
+
+        public bool TravelTo(string cityId)
+        {
+            var to = Catalog.Cities[cityId];
+            var cost = TravelCost(to);
+            if (cityId == State.cityId || State.money < cost) return false;
+            if (cost > 0) AddMoney(-cost, Catalog.Text("wallet.travel", to.name));
+            State.cityId = cityId;
+            Calendar.AdvanceSlot();
+            Close();
+            CityChanged?.Invoke();
+            Commit();
+            return true;
         }
 
         // ---------- Interaksi dunia ----------
@@ -109,7 +155,7 @@ namespace Rantau.Core
             {
                 if (i.advancesTime) Calendar.AdvanceSlot();
                 Close();
-                Checkpoint?.Invoke();
+                Commit();
             };
             switch (i.type)
             {
@@ -138,8 +184,8 @@ namespace Rantau.Core
             if (node == null) { done(); return; }
             var s = new ScreenContent
             {
-                Title = node.speaker == "player" ? State.playerName : Catalog.Npcs[node.speaker].name,
-                Body = node.text.Replace("{nama}", State.playerName),
+                Title = node.speaker == "player" ? State.profile.name : Catalog.Npcs[node.speaker].name,
+                Body = node.text.Replace("{nama}", State.profile.name),
                 Expression = node.expression
             };
             foreach (var c in run.Choices)
@@ -267,12 +313,13 @@ namespace Rantau.Core
             var hit = choices.Select(id => Catalog.Programs[id]).FirstOrDefault(passes);
             State.flags.Add((hit != null ? "lolos_" : "gagal_") + via.ToLowerInvariant());
             if (hit != null) { State.admittedProgramId = hit.id; State.admittedVia = via; }
+            State.educationStage = hit != null ? "LOLOS_PTN" : via == "SNBT" ? "GAGAL_SELEKSI" : State.educationStage;
             Message(title, hit != null ? Catalog.Text("snpmb.pass", via, Label(hit)) : Catalog.Text("snpmb.fail", via), done);
         }
 
         // ---------- Layar ----------
 
-        static ScreenOption Option(string label, Action pick) => new ScreenOption { Label = label, Pick = pick };
+        internal static ScreenOption Option(string label, Action pick) => new ScreenOption { Label = label, Pick = pick };
 
         void Message(string title, string body, Action next = null)
         {
@@ -281,7 +328,8 @@ namespace Rantau.Core
             Show(s);
         }
 
-        void Show(ScreenContent s) { Screen = s; Changed?.Invoke(); }
-        void Close() { Screen = null; Changed?.Invoke(); }
+        internal void Commit() => Checkpoint?.Invoke();
+        internal void Show(ScreenContent s) { Screen = s; Changed?.Invoke(); }
+        internal void Close() { Screen = null; Phone.ReceiveChats(); Changed?.Invoke(); }
     }
 }

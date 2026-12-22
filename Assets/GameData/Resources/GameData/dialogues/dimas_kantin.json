@@ -18,6 +18,10 @@
           },
           "effects": {
             "money": -30000,
+            "moneyLabel": "Traktir bakso Dimas",
+            "stats": {
+              "Karisma": 3
+            },
             "affinity": {
               "dimas": 8
             },
@@ -62,6 +66,9 @@
             ],
             "affinity": {
               "dimas": 10
+            },
+            "stats": {
+              "Moral": 4
             }
           }
         },

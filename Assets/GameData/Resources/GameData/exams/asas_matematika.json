@@ -152,6 +152,9 @@
         "affinity": {
           "bu_ratna": 5,
           "ibu": 5
+        },
+        "stats": {
+          "Akademik": 6
         }
       }
     },

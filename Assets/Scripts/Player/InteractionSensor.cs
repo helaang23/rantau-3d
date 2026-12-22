@@ -15,16 +15,17 @@ namespace Rantau.Player
         MobileHud hud;
         float next;
 
-        public void Init(GameSession session, CityBuilder city, MobileHud hud)
+        public void Init(GameSession session, MobileHud hud)
         {
             this.session = session;
-            this.city = city;
             this.hud = hud;
         }
 
+        public void SetCity(CityBuilder value) { city = value; hud.SetTarget(null); }
+
         void Update()
         {
-            if (Time.time < next) return;
+            if (city == null || Time.time < next) return;
             next = Time.time + Interval;
             WorldObject best = null;
             var bestSqr = Range * Range;

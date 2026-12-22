@@ -1,0 +1,142 @@
+[
+  {
+    "id": "ibu_awal",
+    "npcId": "ibu",
+    "when": {},
+    "messages": [
+      "{nama}, motor sudah Ibu isi bensin. Hati-hati di jalan."
+    ],
+    "replies": [
+      {
+        "text": "Siap, Bu. Makasih ya.",
+        "answer": "Pulang jangan kemalaman.",
+        "effects": {
+          "affinity": {
+            "ibu": 2
+          }
+        }
+      },
+      {
+        "text": "Iya.",
+        "answer": "Singkat sekali anak Ibu ini.",
+        "effects": {}
+      }
+    ]
+  },
+  {
+    "id": "dimas_petisi",
+    "npcId": "dimas",
+    "when": {},
+    "messages": [
+      "Ka, anak-anak bikin petisi soal harga kantin.",
+      "Kamu ikut tanda tangan tidak?"
+    ],
+    "replies": [
+      {
+        "text": "Ikut. Sekalian kita ajak bicara pihak kantin.",
+        "answer": "Nah, begitu! Besok kita susun poinnya.",
+        "effects": {
+          "affinity": {
+            "dimas": 4
+          },
+          "stats": {
+            "Aktivisme": 5,
+            "Karisma": 2
+          },
+          "setFlags": [
+            "petisi_kantin"
+          ]
+        }
+      },
+      {
+        "text": "Aku dukung, tapi tidak mau tampil.",
+        "answer": "Oke, aku paham.",
+        "effects": {
+          "affinity": {
+            "dimas": 1
+          },
+          "stats": {
+            "Aktivisme": 1
+          }
+        }
+      },
+      {
+        "text": "Jangan dulu, ujian sudah dekat.",
+        "answer": "Hmm. Ya sudah.",
+        "effects": {
+          "affinity": {
+            "dimas": -2
+          },
+          "stats": {
+            "Akademik": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "ratna_tka",
+    "npcId": "bu_ratna",
+    "when": {
+      "events": [
+        "tka"
+      ]
+    },
+    "messages": [
+      "Selamat pagi, {nama}. Pekan ini TKA.",
+      "Datang ke sekolah pagi atau siang. Tanpa nilai TKA, SNBP tertutup."
+    ],
+    "replies": []
+  },
+  {
+    "id": "dimas_rahasia",
+    "npcId": "dimas",
+    "when": {
+      "flagsAll": [
+        "rahasia_dimas"
+      ]
+    },
+    "messages": [
+      "Makasih sudah dengar ceritaku. Ayah mulai narik ojol minggu ini."
+    ],
+    "replies": [
+      {
+        "text": "Salam buat ayahmu. Kuat, ya.",
+        "answer": "Siap. Nanti aku sampaikan.",
+        "effects": {
+          "affinity": {
+            "dimas": 3
+          },
+          "stats": {
+            "Moral": 2
+          }
+        }
+      },
+      {
+        "text": "Kalau butuh catatan pelajaran, bilang.",
+        "answer": "Pasti butuh. Kamu penyelamat.",
+        "effects": {
+          "affinity": {
+            "dimas": 4
+          },
+          "stats": {
+            "Akademik": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "naya_kota",
+    "npcId": "naya",
+    "when": {
+      "minAffinity": {
+        "naya": 30
+      }
+    },
+    "messages": [
+      "Kakak kalau ke Jakarta bawakan aku stiker, ya!"
+    ],
+    "replies": []
+  }
+]

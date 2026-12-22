@@ -7,6 +7,169 @@
     1.1,
     -4
   ],
+  "travelCost": 60000,
+  "lamps": [
+    {
+      "position": [
+        -66,
+        0,
+        -1.2
+      ],
+      "color": "#FFC887"
+    },
+    {
+      "position": [
+        -66,
+        0,
+        9.2
+      ],
+      "color": "#FFC887"
+    },
+    {
+      "position": [
+        -44,
+        0,
+        -1.2
+      ],
+      "color": "#FFC887"
+    },
+    {
+      "position": [
+        -44,
+        0,
+        9.2
+      ],
+      "color": "#FFC887"
+    },
+    {
+      "position": [
+        -22,
+        0,
+        -1.2
+      ],
+      "color": "#FFC887"
+    },
+    {
+      "position": [
+        -22,
+        0,
+        9.2
+      ],
+      "color": "#FFC887"
+    },
+    {
+      "position": [
+        0,
+        0,
+        -1.2
+      ],
+      "color": "#FFC887"
+    },
+    {
+      "position": [
+        0,
+        0,
+        9.2
+      ],
+      "color": "#FFC887"
+    },
+    {
+      "position": [
+        22,
+        0,
+        -1.2
+      ],
+      "color": "#FFC887"
+    },
+    {
+      "position": [
+        22,
+        0,
+        9.2
+      ],
+      "color": "#FFC887"
+    },
+    {
+      "position": [
+        44,
+        0,
+        -1.2
+      ],
+      "color": "#FFC887"
+    },
+    {
+      "position": [
+        44,
+        0,
+        9.2
+      ],
+      "color": "#FFC887"
+    },
+    {
+      "position": [
+        66,
+        0,
+        -1.2
+      ],
+      "color": "#FFC887"
+    },
+    {
+      "position": [
+        66,
+        0,
+        9.2
+      ],
+      "color": "#FFC887"
+    },
+    {
+      "position": [
+        -28.8,
+        0,
+        24
+      ],
+      "color": "#FFC887"
+    },
+    {
+      "position": [
+        -28.8,
+        0,
+        40
+      ],
+      "color": "#FFC887"
+    },
+    {
+      "position": [
+        -28.8,
+        0,
+        60
+      ],
+      "color": "#FFC887"
+    },
+    {
+      "position": [
+        28.8,
+        0,
+        24
+      ],
+      "color": "#FFC887"
+    },
+    {
+      "position": [
+        28.8,
+        0,
+        40
+      ],
+      "color": "#FFC887"
+    },
+    {
+      "position": [
+        28.8,
+        0,
+        60
+      ],
+      "color": "#FFC887"
+    }
+  ],
   "objects": [
     {
       "id": "tanah",
@@ -19,26 +182,77 @@
         10
       ],
       "size": [
-        80,
+        160,
         1,
-        80
+        160
       ],
       "interactions": []
     },
     {
-      "id": "jalan",
+      "id": "jalan_utama",
       "label": "",
-      "kind": "ground",
-      "color": "#5B5F66",
+      "kind": "road",
+      "color": "#50545C",
       "position": [
         0,
         -0.48,
         4
       ],
       "size": [
-        80,
+        160,
         1,
-        6
+        8
+      ],
+      "interactions": []
+    },
+    {
+      "id": "jalan_barat",
+      "label": "",
+      "kind": "road",
+      "color": "#50545C",
+      "position": [
+        -34,
+        -0.48,
+        10
+      ],
+      "size": [
+        8,
+        1,
+        160
+      ],
+      "interactions": []
+    },
+    {
+      "id": "jalan_timur",
+      "label": "",
+      "kind": "road",
+      "color": "#50545C",
+      "position": [
+        34,
+        -0.48,
+        10
+      ],
+      "size": [
+        8,
+        1,
+        160
+      ],
+      "interactions": []
+    },
+    {
+      "id": "jalan_utara",
+      "label": "",
+      "kind": "road",
+      "color": "#50545C",
+      "position": [
+        0,
+        -0.48,
+        50
+      ],
+      "size": [
+        160,
+        1,
+        8
       ],
       "interactions": []
     },
@@ -50,7 +264,7 @@
       "position": [
         0,
         3,
-        18
+        20
       ],
       "size": [
         18,
@@ -146,9 +360,9 @@
       "kind": "building",
       "color": "#6FA8C9",
       "position": [
-        -16,
+        -18,
         2,
-        12
+        15
       ],
       "size": [
         7,
@@ -196,6 +410,23 @@
       ]
     },
     {
+      "id": "neon_warnet",
+      "label": "",
+      "kind": "neon",
+      "color": "#4FD8FF",
+      "position": [
+        -18,
+        4.4,
+        11.9
+      ],
+      "size": [
+        5,
+        0.6,
+        0.2
+      ],
+      "interactions": []
+    },
+    {
       "id": "rumah",
       "label": "Rumah dan warung Ibu",
       "kind": "building",
@@ -203,7 +434,7 @@
       "position": [
         16,
         2,
-        -6
+        -8
       ],
       "size": [
         7,
@@ -228,6 +459,23 @@
       ]
     },
     {
+      "id": "neon_warung",
+      "label": "",
+      "kind": "neon",
+      "color": "#FFB347",
+      "position": [
+        16,
+        3.6,
+        -4.9
+      ],
+      "size": [
+        4,
+        0.6,
+        0.2
+      ],
+      "interactions": []
+    },
+    {
       "id": "npc_ratna",
       "label": "Bu Ratna",
       "kind": "npc",
@@ -235,7 +483,7 @@
       "position": [
         4,
         1,
-        11
+        13
       ],
       "size": [
         1,
@@ -267,7 +515,7 @@
       "position": [
         -6,
         1,
-        10
+        13
       ],
       "size": [
         1,
@@ -299,7 +547,7 @@
       "position": [
         11,
         1,
-        -4
+        -5
       ],
       "size": [
         1,
@@ -331,7 +579,7 @@
       "position": [
         11,
         0.8,
-        -8
+        -10
       ],
       "size": [
         0.8,
@@ -364,6 +612,193 @@
       "npcId": "naya"
     },
     {
+      "id": "gedung_1",
+      "label": "",
+      "kind": "building",
+      "color": "#A8B5A2",
+      "position": [
+        -54,
+        4.5,
+        -14
+      ],
+      "size": [
+        16,
+        9,
+        12
+      ],
+      "interactions": []
+    },
+    {
+      "id": "gedung_2",
+      "label": "",
+      "kind": "building",
+      "color": "#B98D77",
+      "position": [
+        54,
+        3.5,
+        -14
+      ],
+      "size": [
+        16,
+        7,
+        12
+      ],
+      "interactions": []
+    },
+    {
+      "id": "gedung_3",
+      "label": "",
+      "kind": "building",
+      "color": "#C9B79C",
+      "position": [
+        -56,
+        6.0,
+        24
+      ],
+      "size": [
+        14,
+        12,
+        16
+      ],
+      "interactions": []
+    },
+    {
+      "id": "gedung_4",
+      "label": "",
+      "kind": "building",
+      "color": "#A8B5A2",
+      "position": [
+        56,
+        5.0,
+        24
+      ],
+      "size": [
+        14,
+        10,
+        16
+      ],
+      "interactions": []
+    },
+    {
+      "id": "gedung_5",
+      "label": "",
+      "kind": "building",
+      "color": "#B98D77",
+      "position": [
+        -52,
+        4.0,
+        66
+      ],
+      "size": [
+        18,
+        8,
+        14
+      ],
+      "interactions": []
+    },
+    {
+      "id": "gedung_6",
+      "label": "",
+      "kind": "building",
+      "color": "#C9B79C",
+      "position": [
+        52,
+        7.0,
+        66
+      ],
+      "size": [
+        18,
+        14,
+        14
+      ],
+      "interactions": []
+    },
+    {
+      "id": "gedung_7",
+      "label": "",
+      "kind": "building",
+      "color": "#A8B5A2",
+      "position": [
+        0,
+        5.0,
+        68
+      ],
+      "size": [
+        22,
+        10,
+        12
+      ],
+      "interactions": []
+    },
+    {
+      "id": "gedung_8",
+      "label": "",
+      "kind": "building",
+      "color": "#B98D77",
+      "position": [
+        -16,
+        3.0,
+        38
+      ],
+      "size": [
+        12,
+        6,
+        8
+      ],
+      "interactions": []
+    },
+    {
+      "id": "gedung_9",
+      "label": "",
+      "kind": "building",
+      "color": "#C9B79C",
+      "position": [
+        16,
+        4.0,
+        38
+      ],
+      "size": [
+        12,
+        8,
+        8
+      ],
+      "interactions": []
+    },
+    {
+      "id": "gedung_10",
+      "label": "",
+      "kind": "building",
+      "color": "#A8B5A2",
+      "position": [
+        -14,
+        3.5,
+        -40
+      ],
+      "size": [
+        14,
+        7,
+        12
+      ],
+      "interactions": []
+    },
+    {
+      "id": "gedung_11",
+      "label": "",
+      "kind": "building",
+      "color": "#B98D77",
+      "position": [
+        16,
+        4.5,
+        -42
+      ],
+      "size": [
+        16,
+        9,
+        12
+      ],
+      "interactions": []
+    },
+    {
       "id": "pohon_1",
       "label": "",
       "kind": "tree",
@@ -371,7 +806,7 @@
       "position": [
         -12,
         2,
-        -6
+        -8
       ],
       "size": [
         2.2,
@@ -388,7 +823,7 @@
       "position": [
         -6,
         2,
-        -8
+        -10
       ],
       "size": [
         2.2,
@@ -403,9 +838,9 @@
       "kind": "tree",
       "color": "#4E8B4A",
       "position": [
-        6,
+        5,
         2,
-        -9
+        -12
       ],
       "size": [
         2.2,
@@ -420,9 +855,9 @@
       "kind": "tree",
       "color": "#4E8B4A",
       "position": [
-        -20,
+        -22,
         2,
-        -4
+        -6
       ],
       "size": [
         2.2,
@@ -437,9 +872,9 @@
       "kind": "tree",
       "color": "#4E8B4A",
       "position": [
-        20,
+        24,
         2,
-        14
+        16
       ],
       "size": [
         2.2,
@@ -454,9 +889,9 @@
       "kind": "tree",
       "color": "#4E8B4A",
       "position": [
-        26,
+        22,
         2,
-        8
+        28
       ],
       "size": [
         2.2,
@@ -473,7 +908,7 @@
       "position": [
         -24,
         2,
-        18
+        28
       ],
       "size": [
         2.2,
@@ -490,7 +925,58 @@
       "position": [
         12,
         2,
-        24
+        30
+      ],
+      "size": [
+        2.2,
+        4,
+        2.2
+      ],
+      "interactions": []
+    },
+    {
+      "id": "pohon_9",
+      "label": "",
+      "kind": "tree",
+      "color": "#4E8B4A",
+      "position": [
+        -10,
+        2,
+        30
+      ],
+      "size": [
+        2.2,
+        4,
+        2.2
+      ],
+      "interactions": []
+    },
+    {
+      "id": "pohon_10",
+      "label": "",
+      "kind": "tree",
+      "color": "#4E8B4A",
+      "position": [
+        44,
+        2,
+        -34
+      ],
+      "size": [
+        2.2,
+        4,
+        2.2
+      ],
+      "interactions": []
+    },
+    {
+      "id": "pohon_11",
+      "label": "",
+      "kind": "tree",
+      "color": "#4E8B4A",
+      "position": [
+        -44,
+        2,
+        -34
       ],
       "size": [
         2.2,
