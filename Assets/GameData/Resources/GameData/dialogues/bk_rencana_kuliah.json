@@ -1,0 +1,74 @@
+{
+  "id": "bk_rencana_kuliah",
+  "start": "a",
+  "nodes": [
+    {
+      "id": "a",
+      "speaker": "bu_ratna",
+      "expression": "netral",
+      "text": "{nama}, duduk dulu. Kamu sudah kelas dua belas. Sudah kepikiran mau lanjut ke mana?",
+      "choices": [
+        {
+          "text": "Saya mau kuliah di kota lain, Bu.",
+          "next": "rantau",
+          "effects": {
+            "setFlags": [
+              "cita_rantau"
+            ],
+            "affinity": {
+              "bu_ratna": 3
+            }
+          }
+        },
+        {
+          "text": "Saya ingin tetap dekat rumah.",
+          "next": "dekat",
+          "effects": {
+            "setFlags": [
+              "cita_dekat"
+            ],
+            "affinity": {
+              "bu_ratna": 3
+            }
+          }
+        },
+        {
+          "text": "Saya belum tahu, Bu.",
+          "next": "bingung"
+        }
+      ]
+    },
+    {
+      "id": "rantau",
+      "speaker": "bu_ratna",
+      "expression": "senang",
+      "text": "Berani. Kalau lewat SNBP dan kamu pilih dua prodi, salah satunya harus di provinsi kita sendiri. Ingat itu.",
+      "next": "tka"
+    },
+    {
+      "id": "dekat",
+      "speaker": "bu_ratna",
+      "expression": "senang",
+      "text": "Tidak ada yang salah dengan itu. Banyak kampus bagus di Jawa Barat.",
+      "next": "tka"
+    },
+    {
+      "id": "bingung",
+      "speaker": "bu_ratna",
+      "expression": "netral",
+      "text": "Wajar. Tapi rapormu tidak menunggu sampai kamu yakin, jadi kerjakan dulu yang ada di depan mata.",
+      "next": "tka"
+    },
+    {
+      "id": "tka",
+      "speaker": "bu_ratna",
+      "expression": "serius",
+      "text": "Satu lagi: tanpa nilai TKA, kamu tidak bisa ikut SNBP. Setinggi apa pun rapormu.",
+      "effects": {
+        "setFlags": [
+          "tahu_syarat_tka"
+        ]
+      }
+    }
+  ]
+}

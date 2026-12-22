@@ -1,0 +1,62 @@
+{
+  "id": "ibu_malam",
+  "start": "a",
+  "nodes": [
+    {
+      "id": "a",
+      "speaker": "ibu",
+      "expression": "lelah",
+      "text": "Warung baru tutup. Kamu sudah makan?",
+      "choices": [
+        {
+          "text": "Sudah. Sini, aku bantu beres-beres.",
+          "next": "bantu",
+          "effects": {
+            "affinity": {
+              "ibu": 4
+            }
+          }
+        },
+        {
+          "text": "Bu, kalau aku kuliah jauh, bagaimana?",
+          "next": "jauh",
+          "when": {
+            "flagsAll": [
+              "cita_rantau"
+            ]
+          }
+        },
+        {
+          "text": "Aku lanjut belajar dulu, Bu.",
+          "next": "belajar"
+        }
+      ]
+    },
+    {
+      "id": "bantu",
+      "speaker": "ibu",
+      "expression": "senang",
+      "text": "Pelan-pelan saja, gelasnya tinggal dua lusin yang utuh."
+    },
+    {
+      "id": "jauh",
+      "speaker": "ibu",
+      "expression": "sedih",
+      "text": "Ibu pasti kangen. Tapi Ibu tidak mau jadi alasan kamu berhenti. Berangkatlah kalau memang waktunya.",
+      "effects": {
+        "setFlags": [
+          "restu_ibu"
+        ],
+        "affinity": {
+          "ibu": 5
+        }
+      }
+    },
+    {
+      "id": "belajar",
+      "speaker": "ibu",
+      "expression": "netral",
+      "text": "Jangan sampai larut. Besok kamu bangunkan Naya."
+    }
+  ]
+}

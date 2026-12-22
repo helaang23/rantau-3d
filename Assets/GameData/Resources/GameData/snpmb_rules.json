@@ -1,0 +1,97 @@
+[
+  {
+    "year": "2026",
+    "note": "Dari pemberitaan media, belum dicocokkan dengan dokumen snpmb.id.",
+    "sources": [
+      "https://duniakuliah.kompas.com/read/2026/03/12/112900471/aturan-pilih-prodi-di-utbk-snbt-2026-peserta-bisa-pilih-hingga-4-jurusan?page=all",
+      "https://www.detik.com/jatim/berita/d-8306899/aturan-pemilihan-prodi-snbp-dan-snbt-2026"
+    ],
+    "quotaPercent": {
+      "A": 40,
+      "B": 25,
+      "C": 5
+    },
+    "eRaporBonusPercent": 5,
+    "snbpRequiresTka": true,
+    "snbpMaxChoices": 2,
+    "snbpTwoChoicesNeedHomeProvince": true,
+    "snbtMaxChoices": 4,
+    "snbtFreeChoiceUpTo": 2,
+    "snbtCombinations": [
+      {
+        "academic": 2,
+        "vocational": 1,
+        "minD3": 0
+      },
+      {
+        "academic": 1,
+        "vocational": 2,
+        "minD3": 0
+      },
+      {
+        "academic": 0,
+        "vocational": 3,
+        "minD3": 1
+      },
+      {
+        "academic": 2,
+        "vocational": 2,
+        "minD3": 1
+      },
+      {
+        "academic": 1,
+        "vocational": 3,
+        "minD3": 1
+      }
+    ],
+    "gameTkaWeight": 0.2
+  },
+  {
+    "year": "2027",
+    "note": "Kuota 2027 dari pemberitaan media 15 Desember 2026. Aturan pilihan prodi 2027 belum ditemukan, jadi masih memakai aturan 2026. Cocokkan dengan dokumen snpmb.id sebelum rilis.",
+    "sources": [
+      "https://www.metrotvnews.com/read/K5nC14pl-cara-mengisi-pdss-snbp-2027-lewat-hybrid-dan-e-rapor-ini-tahapannya",
+      "https://www.akurat.co/pendidikan/915998/kuota-snbp-2027-bisa-bertambah-sekolah-pakai-e-rapor-dapat-bonus-5-persen",
+      "https://duniakuliah.kompas.com/read/2026/03/12/112900471/aturan-pilih-prodi-di-utbk-snbt-2026-peserta-bisa-pilih-hingga-4-jurusan?page=all"
+    ],
+    "quotaPercent": {
+      "A": 40,
+      "B": 30,
+      "C": 20
+    },
+    "eRaporBonusPercent": 5,
+    "snbpRequiresTka": true,
+    "snbpMaxChoices": 2,
+    "snbpTwoChoicesNeedHomeProvince": true,
+    "snbtMaxChoices": 4,
+    "snbtFreeChoiceUpTo": 2,
+    "snbtCombinations": [
+      {
+        "academic": 2,
+        "vocational": 1,
+        "minD3": 0
+      },
+      {
+        "academic": 1,
+        "vocational": 2,
+        "minD3": 0
+      },
+      {
+        "academic": 0,
+        "vocational": 3,
+        "minD3": 1
+      },
+      {
+        "academic": 2,
+        "vocational": 2,
+        "minD3": 1
+      },
+      {
+        "academic": 1,
+        "vocational": 3,
+        "minD3": 1
+      }
+    ],
+    "gameTkaWeight": 0.2
+  }
+]

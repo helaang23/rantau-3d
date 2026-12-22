@@ -1,0 +1,44 @@
+{
+  "id": "naya_pr",
+  "start": "a",
+  "nodes": [
+    {
+      "id": "a",
+      "speaker": "naya",
+      "expression": "senang",
+      "text": "Kak, nanti kalau Kakak kuliah, kamarnya buat aku, ya?",
+      "choices": [
+        {
+          "text": "Boleh, asal kamu rawat.",
+          "next": "boleh",
+          "effects": {
+            "affinity": {
+              "naya": 5
+            }
+          }
+        },
+        {
+          "text": "Enak saja. Itu markas Kakak.",
+          "next": "rebutan",
+          "effects": {
+            "affinity": {
+              "naya": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "boleh",
+      "speaker": "naya",
+      "expression": "senang",
+      "text": "Janji! Eh, tapi Kakak tetap harus sering pulang."
+    },
+    {
+      "id": "rebutan",
+      "speaker": "naya",
+      "expression": "marah",
+      "text": "Huh. Aku lapor Ibu."
+    }
+  ]
+}

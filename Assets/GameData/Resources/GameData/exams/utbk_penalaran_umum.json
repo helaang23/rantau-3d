@@ -1,0 +1,173 @@
+{
+  "id": "utbk_penalaran_umum",
+  "title": "UTBK Penalaran Umum",
+  "type": "UTBK",
+  "level": "SMA",
+  "subject": "Penalaran Umum",
+  "retakeAllowed": false,
+  "raporWeight": 0,
+  "eventId": "utbk",
+  "questions": [
+    {
+      "id": "q1",
+      "stem": "Semua anggota OSIS menghadiri rapat pagi ini. Dinda tidak menghadiri rapat pagi ini.\n\nSimpulan yang tepat adalah ...",
+      "options": [
+        {
+          "text": "Dinda adalah anggota OSIS yang sakit",
+          "misconception": "Menambahkan alasan yang tidak ada di premis"
+        },
+        {
+          "text": "Dinda adalah anggota OSIS yang izin",
+          "misconception": "Mengabaikan kata \"semua\" pada premis"
+        },
+        {
+          "text": "Dinda bukan merupakan anggota OSIS"
+        },
+        {
+          "text": "Dinda bukan merupakan siswa sekolah",
+          "misconception": "Memperluas simpulan melebihi premis"
+        },
+        {
+          "text": "Dinda adalah pengurus OSIS yang baru",
+          "misconception": "Menebak status dari ketidakhadiran"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Modus tollens: semua anggota hadir, Dinda tidak hadir, maka Dinda bukan anggota.",
+      "discrimination": 1.2,
+      "difficulty": -1.0
+    },
+    {
+      "id": "q2",
+      "stem": "Bilangan berikutnya pada pola 2, 6, 12, 20, 30, ... adalah ...",
+      "options": [
+        {
+          "text": "42"
+        },
+        {
+          "text": "40",
+          "misconception": "Beda terakhir dianggap tetap 10"
+        },
+        {
+          "text": "36",
+          "misconception": "Pola dianggap bilangan kuadrat 6²"
+        },
+        {
+          "text": "44",
+          "misconception": "Beda melompat dari 10 ke 14"
+        },
+        {
+          "text": "50",
+          "misconception": "Menjumlahkan dua suku terakhir"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Bedanya 4, 6, 8, 10, lalu 12. Jadi 30 + 12 = 42.",
+      "discrimination": 1.0,
+      "difficulty": -0.5
+    },
+    {
+      "id": "q3",
+      "stem": "Jika hujan deras turun, latihan sore dibatalkan. Sore ini latihan tetap berlangsung.\n\nSimpulan yang tepat adalah ...",
+      "options": [
+        {
+          "text": "Sore ini hujan deras sedang turun",
+          "misconception": "Hubungan sebab-akibat dibaca terbalik"
+        },
+        {
+          "text": "Sore ini hujan ringan sudah turun",
+          "misconception": "Menambahkan kondisi di luar premis"
+        },
+        {
+          "text": "Sore ini latihan tidak dimulai",
+          "misconception": "Bertentangan dengan premis kedua"
+        },
+        {
+          "text": "Sore ini hujan deras tidak turun"
+        },
+        {
+          "text": "Sore ini lapangan sekolah kering",
+          "misconception": "Menebak keadaan yang tidak disebutkan"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Kontraposisi: latihan tidak dibatalkan, maka hujan deras tidak turun.",
+      "discrimination": 1.3,
+      "difficulty": 0.0
+    },
+    {
+      "id": "q4",
+      "stem": "Umur Sinta dan kakaknya berbanding 3 : 5. Jumlah umur mereka 40 tahun. Selisih umur mereka adalah ... tahun.",
+      "options": [
+        {
+          "text": "16",
+          "misconception": "Mengambil 2/5 dari jumlah, bukan 2/8"
+        },
+        {
+          "text": "10"
+        },
+        {
+          "text": "15",
+          "misconception": "Menjawab umur Sinta"
+        },
+        {
+          "text": "20",
+          "misconception": "Membagi jumlah umur menjadi dua"
+        },
+        {
+          "text": "25",
+          "misconception": "Menjawab umur kakaknya"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Jumlah umur 40, satu bagian = 40/8 = 5, selisih 2 bagian = 10.",
+      "discrimination": 1.1,
+      "difficulty": 0.6
+    },
+    {
+      "id": "q5",
+      "stem": "Penjualan sebuah kafe naik 25% pada bulan kedua, lalu turun 20% pada bulan ketiga. Penjualan bulan ketiga setara dengan ...",
+      "options": [
+        {
+          "text": "105% dari penjualan bulan awal",
+          "misconception": "Kedua persentase langsung dijumlahkan"
+        },
+        {
+          "text": "145% dari penjualan bulan awal",
+          "misconception": "Penurunan dihitung sebagai kenaikan"
+        },
+        {
+          "text": "95% dari penjualan bulan awal",
+          "misconception": "Selisih persentase dikurangkan dari awal"
+        },
+        {
+          "text": "80% dari penjualan bulan awal",
+          "misconception": "Hanya menghitung penurunan 20%"
+        },
+        {
+          "text": "100% dari penjualan bulan awal"
+        }
+      ],
+      "answer": "E",
+      "explanation": "1,25 × 0,80 = 1,00, jadi kembali sama dengan bulan awal.",
+      "discrimination": 1.4,
+      "difficulty": 1.0
+    }
+  ],
+  "bands": [
+    {
+      "min": 560,
+      "message": "Kamu keluar ruang ujian dengan tenang.",
+      "effects": {
+        "setFlags": [
+          "utbk_kuat"
+        ]
+      }
+    },
+    {
+      "min": 0,
+      "message": "Kepalamu penuh. Kini tinggal menunggu pengumuman.",
+      "effects": {}
+    }
+  ]
+}

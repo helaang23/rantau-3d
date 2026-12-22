@@ -1,0 +1,176 @@
+{
+  "id": "asas_matematika",
+  "title": "ASAS Matematika",
+  "type": "ASAS",
+  "level": "SMA",
+  "subject": "Matematika",
+  "retakeAllowed": false,
+  "raporWeight": 3,
+  "eventId": "asas",
+  "questions": [
+    {
+      "id": "q1",
+      "stem": "Rata-rata nilai empat siswa adalah 75. Setelah nilai siswa kelima digabungkan, rata-ratanya menjadi 78. Nilai siswa kelima adalah ...",
+      "options": [
+        {
+          "text": "78",
+          "misconception": "Nilai baru dianggap sama dengan rata-rata baru"
+        },
+        {
+          "text": "81",
+          "misconception": "Kenaikan rata-rata hanya ditambahkan sekali"
+        },
+        {
+          "text": "87",
+          "misconception": "Kenaikan dikali empat ditambahkan ke rata-rata lama"
+        },
+        {
+          "text": "90"
+        },
+        {
+          "text": "93",
+          "misconception": "Kenaikan dikali lima ditambahkan ke rata-rata baru"
+        }
+      ],
+      "answer": "D",
+      "explanation": "5 × 78 − 4 × 75 = 390 − 300 = 90."
+    },
+    {
+      "id": "q2",
+      "stem": "Nilai maksimum fungsi f(x) = −x² + 6x − 5 adalah ...",
+      "options": [
+        {
+          "text": "3",
+          "misconception": "Menjawab absis titik puncak, bukan nilainya"
+        },
+        {
+          "text": "4"
+        },
+        {
+          "text": "5",
+          "misconception": "Mengambil konstanta tanpa tandanya"
+        },
+        {
+          "text": "6",
+          "misconception": "Mengambil koefisien x"
+        },
+        {
+          "text": "9",
+          "misconception": "Lupa mengurangi dengan 5"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Puncak di x = 3, sehingga f(3) = −9 + 18 − 5 = 4."
+    },
+    {
+      "id": "q3",
+      "stem": "Hasil integral tentu ∫(3x² + 1) dx dari 0 sampai 2 adalah ...",
+      "options": [
+        {
+          "text": "10"
+        },
+        {
+          "text": "12",
+          "misconception": "Menghitung turunan 6x di x = 2"
+        },
+        {
+          "text": "13",
+          "misconception": "Mensubstitusi x = 2 ke fungsi asal"
+        },
+        {
+          "text": "14",
+          "misconception": "Menjumlahkan nilai fungsi di kedua batas"
+        },
+        {
+          "text": "26",
+          "misconception": "Tidak membagi koefisien dengan pangkat baru"
+        }
+      ],
+      "answer": "A",
+      "explanation": "[x³ + x] dari 0 sampai 2 = 8 + 2 = 10."
+    },
+    {
+      "id": "q4",
+      "stem": "Dari 10 calon akan dipilih seorang ketua, seorang sekretaris, dan seorang bendahara. Banyak susunan pengurus yang mungkin adalah ...",
+      "options": [
+        {
+          "text": "120",
+          "misconception": "Memakai kombinasi sehingga jabatan diabaikan"
+        },
+        {
+          "text": "240",
+          "misconception": "Mengalikan kombinasi dengan 2, bukan 3!"
+        },
+        {
+          "text": "504",
+          "misconception": "Memulai perkalian dari 9, bukan 10"
+        },
+        {
+          "text": "648",
+          "misconception": "Menghitung seperti menyusun bilangan tiga angka"
+        },
+        {
+          "text": "720"
+        }
+      ],
+      "answer": "E",
+      "explanation": "Jabatan berbeda, jadi permutasi: 10 × 9 × 8 = 720."
+    },
+    {
+      "id": "q5",
+      "stem": "Sudut A lancip pada segitiga siku-siku dan sin A = 3/5. Nilai cos A adalah ...",
+      "options": [
+        {
+          "text": "3/4",
+          "misconception": "Tertukar dengan tan A"
+        },
+        {
+          "text": "4/3",
+          "misconception": "Tertukar dengan kebalikan tan A"
+        },
+        {
+          "text": "4/5"
+        },
+        {
+          "text": "5/3",
+          "misconception": "Tertukar dengan kebalikan sin A"
+        },
+        {
+          "text": "5/4",
+          "misconception": "Tertukar dengan kebalikan cos A"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Sisi sampingnya 4 (tripel 3-4-5), sehingga cos A = 4/5."
+    }
+  ],
+  "bands": [
+    {
+      "min": 80,
+      "message": "Peringkatmu di angkatan ikut terdongkrak.",
+      "effects": {
+        "affinity": {
+          "bu_ratna": 5,
+          "ibu": 5
+        }
+      }
+    },
+    {
+      "min": 60,
+      "message": "Hasilnya aman, tetapi belum menonjol.",
+      "effects": {}
+    },
+    {
+      "min": 0,
+      "message": "Peluangmu masuk daftar eligible menipis.",
+      "effects": {
+        "setFlags": [
+          "rapor_terancam"
+        ],
+        "affinity": {
+          "ibu": -3
+        }
+      }
+    }
+  ]
+}

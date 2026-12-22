@@ -1,0 +1,101 @@
+{
+  "id": "dimas_kantin",
+  "start": "a",
+  "nodes": [
+    {
+      "id": "a",
+      "speaker": "dimas",
+      "expression": "senang",
+      "text": "Ka! Bakso kantin naik jadi lima belas ribu. Dunia sudah tidak aman.",
+      "choices": [
+        {
+          "text": "Ayo, aku traktir hari ini.",
+          "next": "traktir",
+          "when": {
+            "flagsNone": [
+              "traktir_dimas"
+            ]
+          },
+          "effects": {
+            "money": -30000,
+            "affinity": {
+              "dimas": 8
+            },
+            "setFlags": [
+              "traktir_dimas"
+            ]
+          }
+        },
+        {
+          "text": "Kamu lagi mikirin apa sebenarnya?",
+          "next": "curhat",
+          "when": {
+            "minAffinity": {
+              "dimas": 25
+            }
+          }
+        },
+        {
+          "text": "Aku ke kelas dulu, ya.",
+          "next": "pergi"
+        }
+      ]
+    },
+    {
+      "id": "traktir",
+      "speaker": "dimas",
+      "expression": "senang",
+      "text": "Serius? Aku catat ini di buku sejarah."
+    },
+    {
+      "id": "curhat",
+      "speaker": "dimas",
+      "expression": "sedih",
+      "text": "Ayahku kena PHK bulan lalu. Aku mungkin kerja dulu setelah lulus. Jangan bilang siapa-siapa.",
+      "choices": [
+        {
+          "text": "Rahasiamu aman. Kita cari jalan bareng.",
+          "next": "lega",
+          "effects": {
+            "setFlags": [
+              "rahasia_dimas"
+            ],
+            "affinity": {
+              "dimas": 10
+            }
+          }
+        },
+        {
+          "text": "Kamu harus cerita ke Bu Ratna.",
+          "next": "ragu",
+          "effects": {
+            "setFlags": [
+              "rahasia_dimas"
+            ],
+            "affinity": {
+              "dimas": -2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "lega",
+      "speaker": "dimas",
+      "expression": "senang",
+      "text": "Makasih, Ka. Baru kamu yang tahu."
+    },
+    {
+      "id": "ragu",
+      "speaker": "dimas",
+      "expression": "netral",
+      "text": "Mungkin. Tapi belum sekarang."
+    },
+    {
+      "id": "pergi",
+      "speaker": "dimas",
+      "expression": "netral",
+      "text": "Oke, sampai nanti."
+    }
+  ]
+}

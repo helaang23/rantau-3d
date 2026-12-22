@@ -1,0 +1,4 @@
+<!-- Newtonsoft membuat model lewat refleksi; tanpa ini IL2CPP membuang field-nya. -->
+<linker>
+  <assembly fullname="Rantau.Game" preserve="all" />
+</linker>

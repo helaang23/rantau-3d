@@ -1,0 +1,32 @@
+[
+  {
+    "id": "sman_rancawangi",
+    "name": "SMAN Rancawangi (fiktif)",
+    "province": "Jawa Barat",
+    "accreditation": "B",
+    "usesERapor": true,
+    "grade12Students": 240,
+    "peerMean": 82,
+    "peerDeviation": 4
+  },
+  {
+    "id": "sma_tunas_bahari",
+    "name": "SMA Tunas Bahari (fiktif)",
+    "province": "Jawa Timur",
+    "accreditation": "A",
+    "usesERapor": false,
+    "grade12Students": 200,
+    "peerMean": 85,
+    "peerDeviation": 3.5
+  },
+  {
+    "id": "sma_lembah_asri",
+    "name": "SMA Lembah Asri (fiktif)",
+    "province": "DI Yogyakarta",
+    "accreditation": "C",
+    "usesERapor": false,
+    "grade12Students": 90,
+    "peerMean": 78,
+    "peerDeviation": 5
+  }
+]

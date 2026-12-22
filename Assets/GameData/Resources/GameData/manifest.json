@@ -1,0 +1,17 @@
+{
+  "city": "city_bandung",
+  "exams": [
+    "formatif_matematika",
+    "asts_bahasa_indonesia",
+    "asas_matematika",
+    "tka_matematika",
+    "utbk_penalaran_umum",
+    "pr_adik_matematika"
+  ],
+  "dialogues": [
+    "bk_rencana_kuliah",
+    "dimas_kantin",
+    "ibu_malam",
+    "naya_pr"
+  ]
+}

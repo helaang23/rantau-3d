@@ -1,0 +1,124 @@
+{
+  "id": "pr_adik_matematika",
+  "title": "PR Matematika Adik",
+  "type": "FORMATIF",
+  "level": "SD",
+  "subject": "Matematika",
+  "retakeAllowed": false,
+  "raporWeight": 0,
+  "questions": [
+    {
+      "id": "q1",
+      "stem": "Hasil dari 1/2 + 1/4 adalah ...",
+      "options": [
+        {
+          "text": "2/6",
+          "misconception": "Pembilang dan penyebut langsung dijumlahkan"
+        },
+        {
+          "text": "3/4"
+        },
+        {
+          "text": "1/6",
+          "misconception": "Hanya penyebut yang dijumlahkan"
+        },
+        {
+          "text": "2/4",
+          "misconception": "Penyebut disamakan, pembilang tidak diubah"
+        }
+      ],
+      "answer": "B",
+      "explanation": "1/2 = 2/4, lalu 2/4 + 1/4 = 3/4."
+    },
+    {
+      "id": "q2",
+      "stem": "Hasil dari 24 : 6 × 2 adalah ...",
+      "options": [
+        {
+          "text": "2",
+          "misconception": "Perkalian didahulukan sebelum pembagian"
+        },
+        {
+          "text": "4",
+          "misconception": "Berhenti setelah pembagian"
+        },
+        {
+          "text": "8"
+        },
+        {
+          "text": "6",
+          "misconception": "Dua ditambahkan, bukan dikalikan"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Dikerjakan dari kiri: 24 : 6 = 4, lalu 4 × 2 = 8."
+    },
+    {
+      "id": "q3",
+      "stem": "Keliling persegi dengan panjang sisi 7 cm adalah ...",
+      "options": [
+        {
+          "text": "28 cm"
+        },
+        {
+          "text": "49 cm",
+          "misconception": "Menghitung luas, bukan keliling"
+        },
+        {
+          "text": "14 cm",
+          "misconception": "Hanya menjumlahkan dua sisi"
+        },
+        {
+          "text": "21 cm",
+          "misconception": "Hanya menjumlahkan tiga sisi"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Keliling = 4 × 7 cm = 28 cm."
+    },
+    {
+      "id": "q4",
+      "stem": "Film dimulai pukul 08.45 dan berlangsung 30 menit. Film selesai pukul ...",
+      "options": [
+        {
+          "text": "08.15",
+          "misconception": "Waktu dikurangkan, bukan ditambahkan"
+        },
+        {
+          "text": "08.75",
+          "misconception": "Menit dijumlahkan seperti bilangan desimal"
+        },
+        {
+          "text": "09.05",
+          "misconception": "Salah menghitung sisa setelah genap satu jam"
+        },
+        {
+          "text": "09.15"
+        }
+      ],
+      "answer": "D",
+      "explanation": "15 menit pertama sampai 09.00, sisa 15 menit menjadi 09.15."
+    }
+  ],
+  "bands": [
+    {
+      "min": 100,
+      "message": "\"Kakak hebat!\" Naya memelukmu.",
+      "effects": {
+        "affinity": {
+          "naya": 6,
+          "ibu": 2
+        }
+      }
+    },
+    {
+      "min": 0,
+      "message": "\"Kak, kata guruku ada yang salah...\"",
+      "effects": {
+        "affinity": {
+          "naya": 1
+        }
+      }
+    }
+  ]
+}

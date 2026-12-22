@@ -1,0 +1,7 @@
+{
+    "name": "Rantau.Editor",
+    "rootNamespace": "Rantau.EditorTools",
+    "references": ["Rantau.Game", "Unity.RenderPipelines.Core.Runtime", "Unity.RenderPipelines.Universal.Runtime"],
+    "includePlatforms": ["Editor"],
+    "autoReferenced": true
+}

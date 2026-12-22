@@ -1,0 +1,166 @@
+{
+  "id": "tka_matematika",
+  "title": "TKA Matematika",
+  "type": "TKA",
+  "level": "SMA",
+  "subject": "Matematika",
+  "retakeAllowed": false,
+  "raporWeight": 0,
+  "eventId": "tka",
+  "questions": [
+    {
+      "id": "q1",
+      "stem": "Sepatu seharga Rp200.000 mendapat diskon 20%, lalu diskon tambahan 10% dari harga setelah diskon pertama. Harga akhirnya adalah ...",
+      "options": [
+        {
+          "text": "Rp140.000",
+          "misconception": "Kedua diskon dijumlahkan menjadi 30%"
+        },
+        {
+          "text": "Rp144.000"
+        },
+        {
+          "text": "Rp160.000",
+          "misconception": "Hanya menghitung diskon pertama"
+        },
+        {
+          "text": "Rp170.000",
+          "misconception": "Memakai rata-rata kedua diskon, yaitu 15%"
+        },
+        {
+          "text": "Rp180.000",
+          "misconception": "Hanya menghitung diskon kedua"
+        }
+      ],
+      "answer": "B",
+      "explanation": "200.000 × 0,8 × 0,9 = 144.000."
+    },
+    {
+      "id": "q2",
+      "stem": "Tarif ojek daring terdiri atas biaya awal Rp8.000 dan Rp2.500 per km. Seorang penumpang membayar Rp33.000. Jarak yang ditempuh adalah ...",
+      "options": [
+        {
+          "text": "10 km"
+        },
+        {
+          "text": "11 km",
+          "misconception": "Biaya awal dianggap sudah mencakup satu km"
+        },
+        {
+          "text": "13 km",
+          "misconception": "Seluruh pembayaran dibagi tarif per km"
+        },
+        {
+          "text": "16 km",
+          "misconception": "Biaya awal ditambahkan, bukan dikurangkan"
+        },
+        {
+          "text": "25 km",
+          "misconception": "Sisa Rp25.000 dianggap Rp1.000 per km"
+        }
+      ],
+      "answer": "A",
+      "explanation": "(33.000 − 8.000) / 2.500 = 10 km."
+    },
+    {
+      "id": "q3",
+      "stem": "Sebuah kotak berisi 5 bola merah dan 3 bola biru. Dua bola diambil satu per satu tanpa pengembalian. Peluang keduanya merah adalah ...",
+      "options": [
+        {
+          "text": "3/28",
+          "misconception": "Menghitung peluang kedua bola biru"
+        },
+        {
+          "text": "5/16",
+          "misconception": "Pengambilan kedua dianggap berpeluang 1/2"
+        },
+        {
+          "text": "5/28",
+          "misconception": "Hasil dibagi dua lagi karena urutan"
+        },
+        {
+          "text": "5/14"
+        },
+        {
+          "text": "9/15",
+          "misconception": "Pembilang dan penyebut masing-masing dijumlahkan"
+        }
+      ],
+      "answer": "D",
+      "explanation": "5/8 × 4/7 = 20/56 = 5/14."
+    },
+    {
+      "id": "q4",
+      "stem": "Median dari data 7, 5, 9, 6, 8, 6, 9 adalah ...",
+      "options": [
+        {
+          "text": "4",
+          "misconception": "Menjawab letak median, bukan nilainya"
+        },
+        {
+          "text": "6",
+          "misconception": "Mengambil data tengah tanpa mengurutkan"
+        },
+        {
+          "text": "7"
+        },
+        {
+          "text": "8",
+          "misconception": "Mengambil data satu langkah setelah tengah"
+        },
+        {
+          "text": "9",
+          "misconception": "Tertukar dengan nilai yang sering muncul"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Data terurut: 5, 6, 6, 7, 8, 9, 9. Data ke-4 adalah 7."
+    },
+    {
+      "id": "q5",
+      "stem": "Koloni 50 bakteri membelah menjadi dua setiap 20 menit. Banyak bakteri setelah 2 jam adalah ...",
+      "options": [
+        {
+          "text": "1600",
+          "misconception": "Menghitung lima kali pembelahan"
+        },
+        {
+          "text": "2500",
+          "misconception": "Mengkuadratkan jumlah awal"
+        },
+        {
+          "text": "6000",
+          "misconception": "Mengalikan jumlah awal dengan 120 menit"
+        },
+        {
+          "text": "6400",
+          "misconception": "Menghitung tujuh kali pembelahan"
+        },
+        {
+          "text": "3200"
+        }
+      ],
+      "answer": "E",
+      "explanation": "Dalam 120 menit terjadi 6 pembelahan: 50 × 2⁶ = 3200."
+    }
+  ],
+  "bands": [
+    {
+      "min": 80,
+      "message": "Hasil TKA ini jadi modal kuat untuk SNBP.",
+      "effects": {
+        "setFlags": [
+          "tka_kuat"
+        ],
+        "affinity": {
+          "bu_ratna": 3
+        }
+      }
+    },
+    {
+      "min": 0,
+      "message": "Kamu sudah punya nilai TKA, syarat wajib SNBP terpenuhi.",
+      "effects": {}
+    }
+  ]
+}

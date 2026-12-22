@@ -1,0 +1,74 @@
+[
+  {
+    "id": "itb_informatika",
+    "name": "Teknik Informatika",
+    "level": "S1",
+    "campus": "ITB",
+    "province": "Jawa Barat",
+    "gameMinSnbp": 90,
+    "gameMinUtbk": 610
+  },
+  {
+    "id": "unpad_ilkom",
+    "name": "Ilmu Komunikasi",
+    "level": "S1",
+    "campus": "Unpad",
+    "province": "Jawa Barat",
+    "gameMinSnbp": 87,
+    "gameMinUtbk": 570
+  },
+  {
+    "id": "upi_pmat",
+    "name": "Pendidikan Matematika",
+    "level": "S1",
+    "campus": "UPI",
+    "province": "Jawa Barat",
+    "gameMinSnbp": 83,
+    "gameMinUtbk": 520
+  },
+  {
+    "id": "undip_sipil",
+    "name": "Teknik Sipil",
+    "level": "S1",
+    "campus": "Undip",
+    "province": "Jawa Tengah",
+    "gameMinSnbp": 86,
+    "gameMinUtbk": 560
+  },
+  {
+    "id": "its_si",
+    "name": "Sistem Informasi",
+    "level": "S1",
+    "campus": "ITS",
+    "province": "Jawa Timur",
+    "gameMinSnbp": 88,
+    "gameMinUtbk": 580
+  },
+  {
+    "id": "ugm_trpl",
+    "name": "Teknologi Rekayasa Perangkat Lunak",
+    "level": "D4",
+    "campus": "UGM",
+    "province": "DI Yogyakarta",
+    "gameMinSnbp": 86,
+    "gameMinUtbk": 560
+  },
+  {
+    "id": "polban_tekkim",
+    "name": "Teknik Kimia",
+    "level": "D3",
+    "campus": "Polban",
+    "province": "Jawa Barat",
+    "gameMinSnbp": 80,
+    "gameMinUtbk": 480
+  },
+  {
+    "id": "polines_akuntansi",
+    "name": "Akuntansi",
+    "level": "D3",
+    "campus": "Polines",
+    "province": "Jawa Tengah",
+    "gameMinSnbp": 78,
+    "gameMinUtbk": 460
+  }
+]

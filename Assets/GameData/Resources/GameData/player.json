@@ -1,0 +1,19 @@
+{
+  "name": "Raka",
+  "schoolId": "sman_rancawangi",
+  "startMoney": 150000,
+  "startDate": "2026-07-13",
+  "examYear": "2027",
+  "priorSemesters": [
+    84,
+    85,
+    86,
+    87
+  ],
+  "startAffinity": {
+    "bu_ratna": 0,
+    "dimas": 20,
+    "ibu": 30,
+    "naya": 25
+  }
+}

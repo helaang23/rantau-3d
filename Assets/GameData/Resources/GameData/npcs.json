@@ -1,0 +1,26 @@
+[
+  {
+    "id": "bu_ratna",
+    "name": "Bu Ratna",
+    "role": "Guru BK",
+    "color": "#8E6BBF"
+  },
+  {
+    "id": "dimas",
+    "name": "Dimas",
+    "role": "Sahabat sejak kelas X",
+    "color": "#3E8EDE"
+  },
+  {
+    "id": "ibu",
+    "name": "Ibu",
+    "role": "Ibu Raka, membuka warung",
+    "color": "#D9705F"
+  },
+  {
+    "id": "naya",
+    "name": "Naya",
+    "role": "Adik, kelas 5 SD",
+    "color": "#F2B441"
+  }
+]

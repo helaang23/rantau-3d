@@ -1,0 +1,72 @@
+[
+  {
+    "id": "awal_semester",
+    "label": "Awal semester ganjil",
+    "start": "2026-07-13",
+    "end": "2026-07-18",
+    "source": "Asumsi game"
+  },
+  {
+    "id": "asts",
+    "label": "ASTS ganjil",
+    "start": "2026-09-21",
+    "end": "2026-09-25",
+    "source": "Asumsi game"
+  },
+  {
+    "id": "tka",
+    "label": "Tes Kemampuan Akademik",
+    "start": "2026-11-02",
+    "end": "2026-11-08",
+    "source": "Asumsi game"
+  },
+  {
+    "id": "asas",
+    "label": "ASAS ganjil",
+    "start": "2026-12-07",
+    "end": "2026-12-12",
+    "source": "Asumsi game"
+  },
+  {
+    "id": "kuota_snbp",
+    "label": "Pengumuman kuota sekolah SNBP",
+    "start": "2026-12-29",
+    "end": "2026-12-29",
+    "source": "https://www.metrotvnews.com/read/kM6CgQXM-jadwal-lengkap-snbp-dan-utbk-snbt-hingga-tahapan-seleksi"
+  },
+  {
+    "id": "daftar_snbt",
+    "label": "Registrasi akun dan pendaftaran UTBK-SNBT",
+    "start": "2027-01-13",
+    "end": "2027-04-05",
+    "source": "https://www.metrotvnews.com/read/kM6CgQXM-jadwal-lengkap-snbp-dan-utbk-snbt-hingga-tahapan-seleksi"
+  },
+  {
+    "id": "daftar_snbp",
+    "label": "Pendaftaran SNBP",
+    "start": "2027-02-02",
+    "end": "2027-02-16",
+    "source": "https://www.metrotvnews.com/read/kM6CgQXM-jadwal-lengkap-snbp-dan-utbk-snbt-hingga-tahapan-seleksi"
+  },
+  {
+    "id": "pengumuman_snbp",
+    "label": "Pengumuman SNBP",
+    "start": "2027-03-30",
+    "end": "2027-04-05",
+    "source": "Asumsi game"
+  },
+  {
+    "id": "utbk",
+    "label": "Pelaksanaan UTBK",
+    "start": "2027-04-20",
+    "end": "2027-04-29",
+    "source": "https://www.metrotvnews.com/read/kM6CgQXM-jadwal-lengkap-snbp-dan-utbk-snbt-hingga-tahapan-seleksi"
+  },
+  {
+    "id": "pengumuman_snbt",
+    "label": "Pengumuman SNBT",
+    "start": "2027-05-25",
+    "end": "2027-06-30",
+    "source": "Asumsi game"
+  }
+]

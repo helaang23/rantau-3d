@@ -1,0 +1,172 @@
+{
+  "id": "asts_bahasa_indonesia",
+  "title": "ASTS Bahasa Indonesia",
+  "type": "ASTS",
+  "level": "SMA",
+  "subject": "Bahasa Indonesia",
+  "retakeAllowed": false,
+  "raporWeight": 2,
+  "eventId": "asts",
+  "questions": [
+    {
+      "id": "q1",
+      "stem": "Setiap sore, warga Kampung Cikaret memilah sampah dapur sebelum membuangnya. Sampah basah diolah menjadi kompos, sedangkan plastik dijual ke bank sampah. Sejak kebiasaan itu berjalan, selokan kampung jarang tersumbat.\n\nGagasan utama paragraf tersebut adalah ...",
+      "options": [
+        {
+          "text": "manfaat kebiasaan memilah sampah bagi warga kampung"
+        },
+        {
+          "text": "cara membuat kompos dari sampah basah di kampung",
+          "misconception": "Rincian tentang kompos dianggap gagasan utama"
+        },
+        {
+          "text": "keuntungan warga menjual plastik ke bank sampah",
+          "misconception": "Contoh pendukung dianggap gagasan utama"
+        },
+        {
+          "text": "penyebab selokan kampung sering tersumbat sampah",
+          "misconception": "Akibat positif dibaca terbalik sebagai masalah"
+        },
+        {
+          "text": "jadwal warga kampung membuang sampah setiap sore",
+          "misconception": "Keterangan waktu di kalimat pertama dianggap inti"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Semua kalimat menjelaskan kebiasaan memilah sampah beserta manfaatnya."
+    },
+    {
+      "id": "q2",
+      "stem": "Kalimat berikut yang memenuhi kaidah kalimat efektif adalah ...",
+      "options": [
+        {
+          "text": "Para siswa-siswa sedang membaca buku di aula.",
+          "misconception": "\"Para\" dan bentuk ulang sama-sama jamak"
+        },
+        {
+          "text": "Bagi siswa yang terlambat harus melapor guru.",
+          "misconception": "Kata \"bagi\" di awal menghilangkan subjek"
+        },
+        {
+          "text": "Siswa kelas dua belas mengikuti ujian di aula."
+        },
+        {
+          "text": "Rapat itu membahas tentang jadwal ujian akhir.",
+          "misconception": "\"Membahas\" tidak memerlukan kata \"tentang\""
+        },
+        {
+          "text": "Di aula sekolah mengadakan lomba pidato siswa.",
+          "misconception": "Keterangan tempat menggeser subjek kalimat"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Subjek, predikat, objek, dan keterangannya jelas tanpa kata mubazir."
+    },
+    {
+      "id": "q3",
+      "stem": "Pasangan kata yang keduanya baku menurut KBBI adalah ...",
+      "options": [
+        {
+          "text": "apotik dan praktek",
+          "misconception": "Mengikuti ejaan papan nama di jalan"
+        },
+        {
+          "text": "apotek dan praktek",
+          "misconception": "\"Praktek\" lazim diucapkan tetapi tidak baku"
+        },
+        {
+          "text": "apotik dan praktik",
+          "misconception": "\"Apotik\" lazim ditulis tetapi tidak baku"
+        },
+        {
+          "text": "apotek dan praktik"
+        },
+        {
+          "text": "aktifitas dan izin",
+          "misconception": "Menganggap akhiran -if tetap f sebelum -itas"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Bentuk baku menurut KBBI adalah \"apotek\" dan \"praktik\"."
+    },
+    {
+      "id": "q4",
+      "stem": "\"Angin malam membisikkan rindu di telingaku.\"\n\nMajas dalam larik tersebut bekerja dengan cara ...",
+      "options": [
+        {
+          "text": "membandingkan dua hal memakai kata seperti",
+          "misconception": "Tertukar dengan majas simile"
+        },
+        {
+          "text": "memberi sifat manusia kepada benda mati"
+        },
+        {
+          "text": "melebihkan keadaan agar terasa lebih besar",
+          "misconception": "Tertukar dengan majas hiperbola"
+        },
+        {
+          "text": "menyebut sebagian untuk mewakili keutuhan",
+          "misconception": "Tertukar dengan majas pars pro toto"
+        },
+        {
+          "text": "menyindir secara halus lewat kata pujian",
+          "misconception": "Tertukar dengan majas ironi"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Angin digambarkan berbisik seperti manusia. Itu personifikasi."
+    },
+    {
+      "id": "q5",
+      "stem": "Dimas belajar setiap malam, ... nilai ulangannya masih rendah.\n\nKonjungsi yang tepat untuk melengkapi kalimat tersebut adalah ...",
+      "options": [
+        {
+          "text": "supaya",
+          "misconception": "Hubungan tujuan disamakan dengan pertentangan"
+        },
+        {
+          "text": "karena",
+          "misconception": "Hubungan sebab disamakan dengan pertentangan"
+        },
+        {
+          "text": "apabila",
+          "misconception": "Hubungan syarat disamakan dengan pertentangan"
+        },
+        {
+          "text": "ketika",
+          "misconception": "Hubungan waktu disamakan dengan pertentangan"
+        },
+        {
+          "text": "tetapi"
+        }
+      ],
+      "answer": "E",
+      "explanation": "Kedua klausa bertentangan, sehingga konjungsinya \"tetapi\"."
+    }
+  ],
+  "bands": [
+    {
+      "min": 80,
+      "message": "Bu Ratna menempelkan namamu di papan apresiasi.",
+      "effects": {
+        "affinity": {
+          "bu_ratna": 5
+        }
+      }
+    },
+    {
+      "min": 60,
+      "message": "Nilaimu cukup, tetapi pesaing di angkatanmu ketat.",
+      "effects": {}
+    },
+    {
+      "min": 0,
+      "message": "Bu Ratna memintamu datang ke ruang BK.",
+      "effects": {
+        "setFlags": [
+          "dipanggil_bk"
+        ]
+      }
+    }
+  ]
+}
