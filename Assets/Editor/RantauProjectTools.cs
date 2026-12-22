@@ -67,6 +67,7 @@ namespace Rantau.EditorTools
             PlayerSettings.allowedAutorotateToPortraitUpsideDown = false;
             PlayerSettings.allowedAutorotateToLandscapeLeft = true;
             PlayerSettings.allowedAutorotateToLandscapeRight = true;
+            PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Disabled;
             PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
 #pragma warning disable 618
             PlayerSettings.SetScriptingBackend(BuildTargetGroup.Android, ScriptingImplementation.IL2CPP);
@@ -115,6 +116,41 @@ namespace Rantau.EditorTools
             });
             if (report.summary.result != BuildResult.Succeeded) throw new BuildFailedException("Build APK gagal.");
             Debug.Log("APK: Builds/Rantau3D.apk");
+        }
+
+        public static void BuildAndroidRelease()
+        {
+            Setup();
+            ValidateData();
+            Directory.CreateDirectory("Builds");
+            Build(new BuildPlayerOptions
+            {
+                scenes = new[] { ScenePath },
+                locationPathName = "Builds/Rantau3D.apk",
+                target = BuildTarget.Android,
+                options = BuildOptions.None
+            });
+        }
+
+        public static void BuildWebGL()
+        {
+            Setup();
+            ValidateData();
+            Directory.CreateDirectory("Builds");
+            Build(new BuildPlayerOptions
+            {
+                scenes = new[] { ScenePath },
+                locationPathName = "Builds/WebGL",
+                target = BuildTarget.WebGL,
+                options = BuildOptions.None
+            });
+        }
+
+        static void Build(BuildPlayerOptions options)
+        {
+            var report = BuildPipeline.BuildPlayer(options);
+            if (report.summary.result != BuildResult.Succeeded)
+                throw new BuildFailedException($"Build {options.target} gagal: {report.summary.result}.");
         }
     }
 }

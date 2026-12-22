@@ -41,3 +41,12 @@ Waktu maju lewat aktivitas (ujian, obrolan langsung, istirahat, pergi ke kota la
 - `snpmb_rules.json`: dari berita, belum dicocokkan dengan dokumen snpmb.id. Aturan pilihan prodi 2027 masih memakai aturan 2026.
 - `calendar.json`: baris bersumber "Asumsi game" bukan jadwal resmi.
 - `programs.json`: ambang `gameMinSnbp` dan `gameMinUtbk` adalah angka keseimbangan game, bukan data kampus.
+
+## Website publik dan APK
+Workflow GitHub Actions membangun WebGL untuk browser dan APK ARM64 setiap ada pembaruan ke `main`.
+Tambahkan lisensi Unity Personal sebagai repository Actions secret bernama `UNITY_LICENSE` sebelum menjalankan workflow.
+
+- Website: https://helaang23.github.io/rantau-3d/
+- Unduh APK Android: https://github.com/helaang23/rantau-3d/releases/latest/download/Rantau3D.apk
+
+Website memerlukan browser modern dengan WebGL 2 dan koneksi internet pada pemuatan pertama. Setelah berkas game selesai dimuat dan tersimpan di cache browser, game dapat dibuka offline. APK menyertakan game dan data sehingga dapat dimainkan tanpa koneksi internet. Build APK memakai kunci debug; build ini bukan paket bertanda tangan untuk Google Play.

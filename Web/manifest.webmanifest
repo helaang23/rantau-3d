@@ -1,0 +1,19 @@
+{
+  "name": "Rantau 3D",
+  "short_name": "Rantau",
+  "description": "Game simulasi kehidupan dan pendidikan di Indonesia.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#10121b",
+  "theme_color": "#10121b",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

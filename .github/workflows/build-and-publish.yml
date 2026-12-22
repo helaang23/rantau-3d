@@ -1,0 +1,82 @@
+name: Build and publish Rantau 3D
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: rantau-production
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build WebGL and Android
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Build Android APK
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+        with:
+          unityVersion: 6000.0.32f1
+          targetPlatform: Android
+          buildMethod: Rantau.EditorTools.RantauProjectTools.BuildAndroidRelease
+
+      - name: Build WebGL
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+        with:
+          unityVersion: 6000.0.32f1
+          targetPlatform: WebGL
+          buildMethod: Rantau.EditorTools.RantauProjectTools.BuildWebGL
+
+      - name: Prepare offline-capable web app
+        run: python3 Web/prepare_webgl.py Builds/WebGL "${GITHUB_SHA}"
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload web app
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: Builds/WebGL
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Rantau3D-Android-APK
+          path: Builds/Rantau3D.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish APK release
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v0.1.${{ github.run_number }}
+          name: Rantau 3D build ${{ github.run_number }}
+          generate_release_notes: true
+          files: Builds/Rantau3D.apk
+          fail_on_unmatched_files: true
+
+  deploy:
+    name: Deploy public website
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
